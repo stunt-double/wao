@@ -73,7 +73,7 @@ interface WAOPageProps {
     navigation?: string | string[];
     footer?: string;
     sidebar?: string | string[];
-    [key: string]: any;
+    [key: string]: unknown;
   };
   children?: ReactNode;
 }
@@ -84,7 +84,7 @@ interface WAODataFlowProps {
     destination: string;
     dataType?: string;
     description?: string;
-    [key: string]: any;
+    [key: string]: unknown;
   };
 }
 
@@ -96,19 +96,15 @@ interface WAOInspectorProps {
  * React hook to use WAO in functional components
  */
 export const useWAO = (autoActivate = false): WAOHookReturn => {
-  const [isActive, setIsActive] = useState<boolean>(isActivated());
+  const [isActive, setIsActive] = useState<boolean>(() => isActivated());
 
-  // Sync state with WAO activation state
+  // Auto activate if specified
   useEffect(() => {
-    setIsActive(isActivated());
-
-    // Auto activate if specified
     if (autoActivate && !isActivated()) {
       activateOptimizer(document.body);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsActive(true);
     }
-
-    return () => {};
   }, [autoActivate]);
 
   // Wrapper functions to update React state after WAO operations

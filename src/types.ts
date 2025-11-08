@@ -22,7 +22,7 @@ export interface ElementOptions {
   role?: string;
   importance?: 'primary' | 'secondary' | 'tertiary';
   dataContext?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 /**
@@ -33,7 +33,7 @@ export interface DataFlow {
   destination: string;
   dataType?: string;
   description?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 /**
@@ -45,7 +45,7 @@ export interface PageStructure {
   navigation?: string | string[];
   footer?: string;
   sidebar?: string | string[];
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 /**

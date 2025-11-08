@@ -65,6 +65,38 @@ yarn add @stdbl/wao
 pnpm add @stdbl/wao
 ```
 
+## ⚙️ Configuration
+
+WAO v1.1.0 introduces a flexible configuration system:
+
+```javascript
+import { setConfig, getConfig, resetConfig } from '@stdbl/wao';
+
+// Configure WAO
+setConfig({
+  debug: true, // Enable debug logging
+  togglePosition: 'top-right', // Position of toggle button
+  showToggle: true, // Show/hide toggle button
+  customStyles: {
+    primaryColor: '#e74c3c',
+    secondaryColor: '#f39c12',
+    tertiaryColor: '#95a5a6',
+    backgroundColor: '#f8f9fa',
+    borderRadius: '4px',
+  },
+  accessibility: {
+    autoAnalyze: true, // Automatically analyze accessibility
+    highlightIssues: true, // Highlight accessibility issues
+  },
+});
+
+// Get current configuration
+const currentConfig = getConfig();
+
+// Reset to defaults
+resetConfig();
+```
+
 ## 🔧 Usage
 
 ### Basic Implementation
@@ -296,13 +328,19 @@ wao/
 
 ```bash
 # Install dependencies
-npm install
+pnpm install
 
 # Build for production
-npm run build
+pnpm run build
 
 # Development with hot reload
-npm run dev
+pnpm run dev
+
+# Run tests
+pnpm run test
+
+# Run tests with coverage
+pnpm run test -- --coverage
 ```
 
 ### Code Quality
@@ -357,19 +395,77 @@ The package includes a GitHub Actions workflow to automatically publish when a n
 - **Web Scraping** - Easier identification of important page elements
 - **Teaching Web Development** - Visualize DOM structure and semantics
 
+## 📚 API Reference
+
+### Core Functions
+
+- `activateOptimizer(element)` - Activate WAO on the specified element
+- `deactivateOptimizer()` - Deactivate WAO and restore original state
+- `describeElementVisually(selector, description, elementType, options?)` - Add visual description to an element
+- `defineInteraction(selector, interactionType, methodName, expectedOutcome?)` - Define an interaction
+- `describePage(pageStructure)` - Describe the overall page structure
+- `describeDataFlow(flow)` - Describe data flows between elements
+- `analyzeAccessibility()` - Analyze page accessibility
+- `extractSemanticStructure()` - Auto-extract semantic structure
+- `highlightElementRole(selector, role)` - Highlight an element's role
+- `isActivated()` - Check if WAO is currently active
+
+### Configuration Functions
+
+- `setConfig(config)` - Update WAO configuration
+- `getConfig()` - Get current configuration
+- `resetConfig()` - Reset configuration to defaults
+
+## 🧪 Testing
+
+WAO v1.1.0 includes comprehensive test coverage:
+
+```bash
+# Run all tests
+pnpm test
+
+# Run tests in watch mode
+pnpm test -- --watch
+
+# Generate coverage report
+pnpm test -- --coverage
+```
+
+The test suite includes:
+- ✅ Core functionality tests
+- ✅ React component tests
+- ✅ Utility function tests
+- ✅ Type safety validation
+
+## 📋 Requirements
+
+- **Node.js**: >= 18.0.0
+- **React**: ^16.8.0 || ^17.0.0 || ^18.0.0 (for React integration)
+
 ## 🤝 Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
 1. Fork the repository
 2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+3. Run tests (`pnpm test`)
+4. Commit your changes (`git commit -m 'Add some amazing feature'`)
+5. Push to the branch (`git push origin feature/amazing-feature`)
+6. Open a Pull Request
+
+Please make sure your code:
+- Passes all existing tests
+- Includes new tests for new features
+- Follows the existing code style (runs `pnpm lint` and `pnpm format`)
+- Updates documentation as needed
 
 ## 📜 License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🔄 Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for a detailed history of changes.
 
 ---
 

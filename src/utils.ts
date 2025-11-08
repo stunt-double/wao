@@ -1,5 +1,6 @@
 // utils.ts - Helper functions (pure functions)
 export const logMessage = (message: string): void => {
+  // eslint-disable-next-line no-console
   console.log(`LLM Optimization Library: ${message}`);
 };
 
